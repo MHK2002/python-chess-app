@@ -48,3 +48,49 @@ def highlight_moves(screen, moves):
             ),
             10,
         )
+
+def draw_text(screen, text, font, pos, color=(40, 40, 40)):
+    img = font.render(text, True, color)
+    screen.blit(img, pos)
+
+def draw_menu(screen, font):
+    # Soft neutral background
+    screen.fill((246, 246, 244))
+
+    # Center panel
+    panel = pygame.Rect(170, 170, 300, 300)
+    pygame.draw.rect(screen, (255, 255, 255), panel, border_radius=10)
+    pygame.draw.rect(screen, (210, 210, 210), panel, 1, border_radius=10)
+
+    # Title
+    title_font = pygame.font.SysFont("arial", 40, bold=True)
+    subtitle_font = pygame.font.SysFont("arial", 20)
+
+    title_surf = title_font.render("Chess App", True, (40, 40, 40))
+    subtitle_surf = subtitle_font.render(
+        "Choose a game mode", True, (120, 120, 120)
+    )
+
+    screen.blit(title_surf, (panel.centerx - title_surf.get_width() // 2, 210))
+    screen.blit(subtitle_surf, (panel.centerx - subtitle_surf.get_width() // 2, 260))
+
+    # Buttons
+    button_color = (235, 235, 235)
+    button_border = (180, 180, 180)
+    text_color = (50, 50, 50)
+
+    pass_btn = pygame.Rect(210, 320, 220, 48)
+    ai_btn = pygame.Rect(210, 380, 220, 48)
+
+    for rect, label in [(pass_btn, "Pass and Play"), (ai_btn, "Play vs AI")]:
+        pygame.draw.rect(screen, button_color, rect, border_radius=8)
+        pygame.draw.rect(screen, button_border, rect, 1, border_radius=8)
+
+        text_surf = font.render(label, True, text_color)
+        screen.blit(
+            text_surf,
+            (
+                rect.centerx - text_surf.get_width() // 2,
+                rect.centery - text_surf.get_height() // 2,
+            ),
+        )
